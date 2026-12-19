@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: photos-bot-foodrescuers
+    runtime: python
+    plan: free            # free instances sleep after ~15 min idle; GitHub Actions /tick keeps it awake in the daytime
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: WA_VERIFY_TOKEN
+        generateValue: true
+      - key: PUBLIC_URL
+        value: https://photos-bot-foodrescuers.onrender.com
+      - key: CLAUDE_MODEL
+        value: claude-haiku-5-5
+      - key: WA_TOKEN
+        sync: false
+      - key: WA_PHONE_NUMBER_ID
+        sync: false
+      - key: WA_APP_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
+      - key: DRIVE_ROOT_ID
+        sync: false
+      - key: CALENDAR_IDS
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: MANAGER_EMAILS
+        sync: false
+      - key: UPLOAD_LINK
+        sync: false
