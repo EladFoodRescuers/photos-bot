@@ -82,6 +82,8 @@ class Brain:
         self.http = client or httpx.AsyncClient(timeout=180)
 
     async def _ask(self, system: str, content: list[dict], max_tokens: int = 1500) -> dict:
+        if not config.ANTHROPIC_API_KEY:
+            raise RuntimeError("ANTHROPIC_API_KEY is not set")
         r = await self.http.post(API, headers={
             "x-api-key": config.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01",
             "content-type": "application/json"}, json={

@@ -81,6 +81,7 @@ def missing_settings() -> list[str]:
         "WA_VERIFY_TOKEN": WA_VERIFY_TOKEN, "WA_APP_SECRET": WA_APP_SECRET,
         "GOOGLE_CLIENT_ID": GOOGLE_CLIENT_ID, "GOOGLE_CLIENT_SECRET": GOOGLE_CLIENT_SECRET,
         "GOOGLE_REFRESH_TOKEN": GOOGLE_REFRESH_TOKEN, "DRIVE_ROOT_ID": DRIVE_ROOT_ID,
-        "ANTHROPIC_API_KEY": ANTHROPIC_API_KEY,
     }
+    # ANTHROPIC_API_KEY is optional: without it the bot still files photos, but
+    # skips AI analysis and holds every image for a manager to check for minors.
     return [k for k, v in need.items() if not v]
