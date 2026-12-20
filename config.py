@@ -21,7 +21,7 @@ WA_TOKEN = env("WA_TOKEN")                  # permanent system-user token (or te
 WA_PHONE_NUMBER_ID = env("WA_PHONE_NUMBER_ID")
 WA_VERIFY_TOKEN = env("WA_VERIFY_TOKEN")    # any random string, also typed in Meta's webhook screen
 WA_APP_SECRET = env("WA_APP_SECRET")        # Meta app secret, to check webhook signatures
-GRAPH = "https://graph.facebook.com/v21.0"
+GRAPH = "https://graph.facebook.com/" + os.environ.get("WA_GRAPH_VERSION", "v27.0")
 
 # --- Google (one organisational account, e.g. photos@) ----------------------
 GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID")
