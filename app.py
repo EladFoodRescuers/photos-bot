@@ -53,6 +53,12 @@ async def health() -> JSONResponse:
                          "missing_settings": missing})
 
 
+@app.get("/privacy")
+async def privacy_page() -> HTMLResponse:
+    from privacy import PRIVACY_HTML
+    return HTMLResponse(PRIVACY_HTML)
+
+
 # --------------------------------------------------------------------------- WhatsApp
 @app.get("/webhook")
 async def verify(request: Request):
